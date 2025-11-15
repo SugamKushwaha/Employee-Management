@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+
+    <style>
+    .bd{
+    background-image: url("img/horror.jpg");
+    background-size: cover;        /* Image covers full page */
+    background-repeat: no-repeat;  /* Prevent repeating */
+    background-position: center;
+    }
+    .glass-table {
+    background: rgba(255, 255, 255, 0.3); /* transparent table */
+    backdrop-filter: blur(6px);           /* blur the bg behind table */
+    -webkit-backdrop-filter: blur(6px);   /* Safari/chrome support */
+  
+    border-radius: 20px;
+}
+
+.glass-table thead,
+.glass-table tbody {
+    background: transparent !important; /* Remove bootstrap bg-light */
+}
+
+.scroll-area {
+    height: 650px;
+    overflow-y: auto;           /* Scroll only content */
+    padding: 20px;
+}
+
+    </style>
+  </head>
+  <body >
+
+
+
+
+<nav class="navbar navbar-expand-lg text-white bg-dark p-3">
+  <div class="container-fluid">
+    <a class="navbar-brand text-white fs-6 text-underline" href="#">EMPLOYEE-MANAGEMENT</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active text-white fs-5" aria-current="page" href="/">HOME</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white fs-5" href="/add-employee">ADD EMPLOYEE</a>
+        </li>
+       
+      </ul>
+      <form class="d-flex">
+        <a class="btn btn-outline-success" href="/view-employees">VIEW Employees</a>
+      </form>
+    </div>
+  </div>
+</nav>
+  
+  
+  <!-- Main Contant -->
+  <div class="bd" style="height: 651px">
+  
+  <div class="fs-2 fw-bold text-center ">ALL EMPLOYEES</div>
+  
+  <table class="table glass-table"   style="width: 1000px;border-radius:20px; margin-left: 300px;margin-top: 30px">
+
+  <thead class="p-5 bg-light fs-5">
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Name</th>
+      <th scope="col">Address</th>
+      <th scope="col">Age</th>
+       <th scope="col">Mobile no.</th>
+        <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody class="bg-light">
+    <tr th:each="emp : ${em}">
+      <td th:text="${emp.id}"></td>
+      <td th:text="${emp.name}"></td>
+      <td th:text="${emp.address}"></td>
+      <td th:text="${emp.age}"></td>
+      <td th:text="${emp.phone}"></td>
+    <td ><a th:href="@{'/delete-employee/'+ ${emp.id}}"  class="btn btn-danger"><i class="fa-solid fa-pen-to-square"></i>Delete</a>
+    <a th:href="@{'/update-employee/'+ ${emp.id}}"  class="btn btn-success"><i class="fa-solid fa-pen-to-square"></i>Update</a></td>
+    </tr>
+    
+  </tbody>
+  
+</table>
+ 
+  </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+  </body>
+</html>
